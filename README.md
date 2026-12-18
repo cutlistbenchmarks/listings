@@ -55,6 +55,8 @@ Anyone can suggest a correction through an issue. Include the product name, fiel
 
 ## Validation and licensing
 
+[Browse the generated JSON Schemas](schemas/) or read the [schema index](schemas/index.json). Use the schema for your file in an editor. For description.md the schema covers front matter. Run validation as well to check relationships between records, placement rules and permissions where applicable.
+
 Run `npm ci --ignore-scripts`, then `npm test` with Node 24. The site exports the [validation schema](scripts/lib/listing-schema.mjs), [supported values](reference/ids.json), [features](reference/features.yaml) and [machine brands](reference/machine-makers.yaml). Request new fields through an issue.
 
 By submitting a contribution you confirm you can share it under the applicable licence. [CC BY 4.0](LICENSE-DATA.md) covers listing content, reviews and benchmark contributions. [MIT](LICENSE) covers validation code. Product names and trademarks belong to their respective owners.

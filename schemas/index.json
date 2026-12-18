@@ -1,0 +1,21 @@
+{
+  "job": "cutlistbenchmarks-job/2",
+  "layout": "cutlistbenchmarks-layout/1",
+  "schemas": {
+    "job": "schemas/job.schema.json",
+    "corpus": "schemas/corpus.schema.json",
+    "manifest": "schemas/manifest.schema.json",
+    "layout": "schemas/layout.schema.json",
+    "listing": "schemas/listing.schema.json",
+    "features": "schemas/features.schema.json",
+    "machines": "schemas/machines.schema.json",
+    "plans": "schemas/plans.schema.json",
+    "reviews": "schemas/reviews.schema.json",
+    "description": "schemas/description.schema.json",
+    "algorithm": "schemas/algorithm.schema.json",
+    "feature-definitions": "schemas/feature-definitions.schema.json",
+    "machine-brands": "schemas/machine-brands.schema.json",
+    "job-proposal-v1": "schemas/job-proposal-v1.schema.json",
+    "vendor-run-v1": "schemas/vendor-run-v1.schema.json"
+  }
+}

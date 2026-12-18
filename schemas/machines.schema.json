@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "maker": {
+        "type": "string",
+        "enum": [
+          "generic",
+          "homag",
+          "biesse",
+          "scm",
+          "holz-her",
+          "giben",
+          "ima-schelling",
+          "striebig",
+          "altendorf",
+          "felder",
+          "mayer"
+        ]
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "beam-saw",
+          "cnc-drilling",
+          "cnc-router",
+          "edgebander",
+          "label-printer",
+          "sliding-table-saw",
+          "vertical-panel-saw"
+        ]
+      },
+      "connection": {
+        "type": "string",
+        "enum": [
+          "direct",
+          "file-export",
+          "via-other-software"
+        ]
+      },
+      "formats": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "maker",
+          "checked-by-us",
+          "public-docs"
+        ]
+      },
+      "source_url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "checked_on": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      }
+    },
+    "required": [
+      "maker",
+      "type",
+      "connection",
+      "source",
+      "checked_on"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "cutlistbenchmarks-job/2"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{10}$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "description": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "problem": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cuts": {
+          "type": "string"
+        },
+        "objective": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "path",
+        "objective"
+      ],
+      "additionalProperties": false
+    },
+    "units": {
+      "type": "string",
+      "enum": [
+        "mm",
+        "none (whole numbers)"
+      ]
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "kerf": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rotation": {
+          "type": "string",
+          "enum": [
+            "allowed",
+            "not allowed",
+            "not stated"
+          ]
+        },
+        "edge_trim": {
+          "type": "object",
+          "properties": {
+            "left": {
+              "type": "number",
+              "minimum": 0
+            },
+            "right": {
+              "type": "number",
+              "minimum": 0
+            },
+            "top": {
+              "type": "number",
+              "minimum": 0
+            },
+            "bottom": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kerf"
+      ],
+      "additionalProperties": false
+    },
+    "stock": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "quantity": {
+            "type": "string",
+            "const": "unlimited"
+          }
+        },
+        "required": [
+          "length",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parts": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "length",
+          "name",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fewest_possible": {
+      "type": "object",
+      "properties": {
+        "stock": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "how_known": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "stock",
+        "how_known"
+      ],
+      "additionalProperties": false
+    },
+    "licence": {
+      "type": "string",
+      "const": "CC-BY-4.0"
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "url",
+    "description",
+    "tags",
+    "problem",
+    "units",
+    "rules",
+    "stock",
+    "parts",
+    "licence"
+  ],
+  "additionalProperties": false
+}

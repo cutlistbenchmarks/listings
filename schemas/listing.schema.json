@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entrant": {
+      "default": "product",
+      "type": "string",
+      "enum": [
+        "product",
+        "api",
+        "open-source-solver",
+        "research"
+      ]
+    },
+    "maker": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "kinds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "web",
+          "desktop",
+          "mobile",
+          "saw-integrated",
+          "api",
+          "mcp",
+          "plugin",
+          "library",
+          "cli"
+        ]
+      }
+    },
+    "os": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "windows",
+          "macos",
+          "linux",
+          "ios",
+          "android",
+          "web"
+        ]
+      }
+    },
+    "platforms": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pricing": {
+      "type": "string",
+      "enum": [
+        "free",
+        "freemium",
+        "paid",
+        "enterprise"
+      ]
+    },
+    "algorithms": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "used_for": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "roll-irregular",
+                "roll-rectangular-free",
+                "roll-rectangular-guillotine",
+                "sheet-irregular",
+                "sheet-rectangular-free",
+                "sheet-rectangular-guillotine",
+                "sheet-rectangular-guillotine-beam-saw",
+                "sheet-rectangular-guillotine-panel-saw",
+                "sheet-rectangular-guillotine-table-saw",
+                "sheet-rectangular-guillotine-vertical-panel-saw"
+              ]
+            }
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "maker",
+              "public-repo",
+              "public-docs",
+              "unconfirmed"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checked_on": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "categories": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "roll-irregular",
+          "roll-rectangular-free",
+          "roll-rectangular-guillotine",
+          "sheet-irregular",
+          "sheet-rectangular-free",
+          "sheet-rectangular-guillotine",
+          "sheet-rectangular-guillotine-beam-saw",
+          "sheet-rectangular-guillotine-panel-saw",
+          "sheet-rectangular-guillotine-table-saw",
+          "sheet-rectangular-guillotine-vertical-panel-saw"
+        ]
+      }
+    },
+    "configurations": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "algorithm": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "roll-irregular",
+                "roll-rectangular-free",
+                "roll-rectangular-guillotine",
+                "sheet-irregular",
+                "sheet-rectangular-free",
+                "sheet-rectangular-guillotine",
+                "sheet-rectangular-guillotine-beam-saw",
+                "sheet-rectangular-guillotine-panel-saw",
+                "sheet-rectangular-guillotine-table-saw",
+                "sheet-rectangular-guillotine-vertical-panel-saw"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "claim": {
+      "default": {
+        "status": "unclaimed",
+        "maintainers": []
+      },
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "unclaimed",
+            "claimed"
+          ]
+        },
+        "on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "maintainers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "operator_disclosure": {
+      "type": "string"
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "created_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "created"
+  ],
+  "additionalProperties": false
+}

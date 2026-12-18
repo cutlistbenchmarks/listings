@@ -1,3 +1,5 @@
+import { CorpusSchema } from '../lib/download-schema.mjs';
+import { JOB_FORMAT } from '../lib/formats.mjs';
 import { z } from 'zod';
 import { readFileSync } from 'node:fs';
 import { runChecks, normTrim } from '../lib/layout-checks.mjs';
@@ -10,7 +12,7 @@ const count = z.int().min(1).max(10000);
 const category = z.enum(['linear','sheet-rectangular-free','sheet-rectangular-guillotine']);
 const dimensions = {length:size,width:size.optional()};
 const trim = z.strictObject({left:coordinate,right:coordinate,top:coordinate,bottom:coordinate});
-const proposal = z.strictObject({
+export const proposalV1 = z.strictObject({
   format:z.literal('job-proposal/1'), attribution:text, origin:text, purpose:text,
   licence:z.literal('CC-BY-4.0'), category, units:z.enum(['mm','none (whole numbers)']),
   stock:z.strictObject(dimensions),
@@ -22,11 +24,22 @@ const outcome = z.discriminatedUnion('status',[
   z.strictObject({status:z.literal('completed'),placements:z.array(z.array(placement).min(1)).min(1)}),
   z.strictObject({status:z.enum(['timeout','failed']),reason:text})
 ]);
-const run = z.strictObject({
+export const runV1 = z.strictObject({
   format:z.literal('vendor-run/1'),licence:z.literal('CC-BY-4.0'),version:text,configuration:text.optional(),
   measured_on:z.iso.date(),hardware:text,settings:text,timing_method:text,selection:text,
   results:z.array(z.strictObject({job:z.string().regex(/^[0-9a-f]{10}$/),seconds:z.number().positive(),outcome})).min(1).max(100)
 });
+
+// Each version stays readable. Add a schema and a normalizer for new wire formats.
+export const submissionFormats = {
+  jobs: [proposalV1],
+  runs: [runV1]
+};
+export function parseSubmission(kind,data) {
+  const schema=submissionFormats[kind].find(s=>s.shape.format.value===data?.format);
+  requireThat(schema,'Unsupported '+kind+' submission format');
+  return schema.parse(data);
+}
 
 // Ignore row order and repeated rows when comparing a proposal with existing jobs.
 export function fingerprint(job) {
@@ -42,10 +55,14 @@ export function fingerprint(job) {
     job.rules.rotation,t.left,t.right,t.top,t.bottom,[...quantities].sort()]);
 }
 export function checkProposal(data,corpus) {
-  const p=proposal.parse(data), linear=p.category==='linear',t=normTrim(p.rules.edge_trim);
+  const p=parseSubmission('jobs',data), linear=p.category==='linear',t=normTrim(p.rules.edge_trim);
   requireThat(linear ? !p.stock.width && !p.rules.rotation && !p.rules.edge_trim : p.stock.width && p.rules.rotation,
     'Use length only for bars. Sheets need width and rotation rules');
   const l=p.stock.length-t.left-t.right, w=(p.stock.width??1)-t.top-t.bottom;
+  if(p.units==='none (whole numbers)') {
+    const measures=[p.stock.length,p.stock.width,p.rules.kerf,...Object.values(t),...p.parts.flatMap(x=>[x.length,x.width])];
+    requireThat(measures.every(n=>n===undefined || Number.isInteger(n)),'Unitless dimensions must be whole numbers');
+  }
   let total=0;
   for(const part of p.parts) {
     requireThat(linear===!part.width,'Part dimensions must match stock type');
@@ -63,7 +80,7 @@ export function checkProposal(data,corpus) {
   return {type:'job proposal',pieces:total,job};
 }
 
-function checkLayout(job,placements) {
+export function checkLayout(job,placements) {
   const linear=job.problem.category==='linear', s=job.stock[0];
   category.parse(job.problem.category);
   requireThat(job.stock.length===1 && s.quantity==='unlimited','Unsupported stock rules');
@@ -103,7 +120,7 @@ function checkLayout(job,placements) {
 }
 
 export function checkRun(data,listing,corpus) {
-  const r=run.parse(data);
+  const r=parseSubmission('runs',data);
   const mode=listing.configurations.find(c=>c.mode===r.configuration);
   requireThat(listing.configurations.length ? mode : r.configuration===undefined,'Use a listed configuration');
   const seen=new Set();
@@ -113,7 +130,7 @@ export function checkRun(data,listing,corpus) {
     const result={job:row.job,seconds:row.seconds,status:row.outcome.status};
     if(!corpus) return result;
     const job=corpus.jobs.find(j=>j.id===row.job);
-    requireThat(job && job.format==='cutlistbenchmarks-job/2','Unknown corpus job '+row.job);
+    requireThat(job && job.format===JOB_FORMAT,'Unknown corpus job '+row.job);
     const scope=mode?.categories?.length ? mode.categories : listing.categories;
     requireThat(!scope.length || scope.includes(job.problem.category),'Job outside configuration scope');
     if(row.outcome.status!=='completed') return result;
@@ -131,7 +148,5 @@ export function submissionPath(files) {
 }
 
 export function readCorpus(path) {
-  const corpus=JSON.parse(readFileSync(path,'utf8'));
-  requireThat(corpus.format==='cutlistbenchmarks-job/2 list' && corpus.jobs?.length,'Expected corpus.json');
-  return corpus;
+  return CorpusSchema.parse(JSON.parse(readFileSync(path,'utf8')));
 }

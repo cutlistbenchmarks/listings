@@ -1,6 +1,6 @@
 // Schema for the files vendors edit by pull request: listings/<brand>/*.yaml and algorithms/*.yaml.
 // Strict: unknown keys are rejected, so a typo fails CI instead of silently vanishing.
-// Results are NOT editable here. A maker can only verify or dispute a result (reviews.yaml).
+// Measurements are separate. A review verifies or disputes an existing result.
 import { z } from 'zod';
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'use YYYY-MM-DD');

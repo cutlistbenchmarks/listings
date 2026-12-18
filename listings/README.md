@@ -37,6 +37,8 @@ updated: 2026-12-18
 
 `listing.yaml` (the parts makers most often fill in)
 ```yaml
+name: Example Optimizer
+created: 2026-12-18
 entrant: product                 # product · api (complete software, listed as tools) · open-source-solver · research (shown as algorithms)
 kinds: [web, api, mcp]           # web · desktop · mobile · saw-integrated · api · mcp (an MCP server AI assistants can call) · plugin · library · cli
 os: [windows, macos]             # windows · macos · linux · ios · android · web (web = runs in a browser)

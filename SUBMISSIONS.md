@@ -62,6 +62,8 @@ Report full elapsed seconds for each attempt. Include failures and timeouts. For
 
 ## Check and review
 
+The [schema index](schemas/index.json) lists the supported formats. See [job proposals](schemas/job-proposal-v1.schema.json) and [vendor runs](schemas/vendor-run-v1.schema.json) for the machine-readable definitions.
+
 From the repository root with Node 24, run `npm ci --ignore-scripts` and `npm test`. To check a submission against an official corpus download, run the following with your paths.
 
 ```sh

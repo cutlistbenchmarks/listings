@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "enum": [
+      "import-spreadsheet",
+      "import-design",
+      "multiple-stock-sizes",
+      "stock-cost",
+      "offcut-inventory",
+      "multiple-materials",
+      "imperial-units",
+      "kerf",
+      "edge-trim",
+      "independent-trim",
+      "grain-direction",
+      "edge-banding",
+      "banding-thickness",
+      "banding-totals",
+      "manual-positioning",
+      "stock-defects",
+      "guillotine-phases",
+      "first-cut-direction",
+      "handling-order",
+      "book-cutting",
+      "common-line-cutting",
+      "optimisation-goal",
+      "optimisation-effort",
+      "multiple-solutions",
+      "part-rotation",
+      "cutting-diagrams",
+      "cut-sequence",
+      "part-labels",
+      "cost-report",
+      "export-pdf",
+      "export-svg",
+      "export-dxf",
+      "export-spreadsheet",
+      "public-api",
+      "works-offline",
+      "multi-user",
+      "languages"
+    ]
+  },
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": [
+          "boolean",
+          "number",
+          "string"
+        ]
+      },
+      "plans": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        }
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "maker",
+          "checked-by-us",
+          "public-docs"
+        ]
+      },
+      "source_url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "checked_on": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      }
+    },
+    "required": [
+      "value",
+      "source",
+      "checked_on"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "groups": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sort": {
+            "default": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "features": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "boolean",
+              "choice",
+              "number",
+              "text"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "categories": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "roll-irregular",
+                "roll-rectangular-free",
+                "roll-rectangular-guillotine",
+                "sheet-irregular",
+                "sheet-rectangular-free",
+                "sheet-rectangular-guillotine",
+                "sheet-rectangular-guillotine-beam-saw",
+                "sheet-rectangular-guillotine-panel-saw",
+                "sheet-rectangular-guillotine-table-saw",
+                "sheet-rectangular-guillotine-vertical-panel-saw"
+              ]
+            }
+          }
+        },
+        "required": [
+          "group",
+          "label",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "groups",
+    "features"
+  ],
+  "additionalProperties": false
+}
