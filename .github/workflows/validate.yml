@@ -25,4 +25,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           git fetch --no-tags --depth=2 origin "$GITHUB_SHA"
+          if [ "${{ vars.CORPUS_LIVE == 'true' }}" = "true" ] && git diff --name-only HEAD "$GITHUB_SHA" -- submissions/ | grep -q .; then
+            export CLB_CORPUS="$RUNNER_TEMP/corpus.json"
+            curl --fail --silent --show-error --max-time 60 --max-filesize 67108864 https://cutlistbenchmarks.com/data/corpus.json -o "$CLB_CORPUS"
+          fi
           node scripts/listings/validate.mjs pr

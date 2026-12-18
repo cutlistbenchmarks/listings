@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
+import {checkProposal,checkRun,submissionPath,readCorpus} from './submissions.mjs';
 import YAML from 'yaml';
 import {ListingSchema,MachinesSchema,PlansSchema,FeaturesSchema,ReviewsSchema,featureOk,ProfileSchema} from '../lib/listing-schema.mjs';
 import {scope,authorise} from './claims.mjs';
@@ -73,14 +74,40 @@ export function validate(root, id, proposed=new Map()) {
   return listing;
 }
 
+export async function submission(root,files,contents,author,corpus) {
+  const id=submissionPath(files);
+  assert(Buffer.byteLength(contents)<=524288,'Submission limit is 512 KiB');
+  if(!id) return checkProposal(JSON.parse(contents),corpus);
+  const listing=validate(root,id);
+  if(author!==undefined) {
+    assert(listing.claim.status==='claimed','Claim this product before submitting runs');
+    await authorise({id,before:listing,after:listing,files,author});
+  }
+  return checkRun(JSON.parse(contents),listing,corpus);
+}
+
 if(import.meta.main) {
   const root=process.cwd();
-  if(process.argv[2]==='pr'){
+  if(process.argv[2]==='review') {
+    const [file,path]=process.argv.slice(3);
+    submissionPath([file]);
+    console.log(JSON.stringify(await submission(root,[file],disk(file),undefined,readCorpus(path)),null,2));
+  } else if(process.argv[2]==='pr'){
     const {pull_request:pr}=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH));
     const base=pr.base.sha, merge=process.env.GITHUB_SHA;
     assert(git('rev-parse','HEAD').trim()===base,'Expected trusted base checkout');
     assert(git('show','-s','--format=%P',merge).trim()===base+' '+pr.head.sha,'Unexpected merge parents');
     const files=git('diff','--no-renames','--name-only','-z',base,merge).split('\0').filter(Boolean);
+    if(files.some(f=>f.startsWith('submissions/'))) {
+      submissionPath(files);
+      const file=files[0];
+      assert(!git('ls-tree',base,'--',file),'Add a new file. Existing submissions are immutable');
+      assert(git('ls-tree',merge,'--',file).startsWith('100644 blob '),'Submit a regular JSON file');
+      const corpus=process.env.CLB_CORPUS ? readCorpus(process.env.CLB_CORPUS) : undefined;
+      const report=await submission(root,files,git('show',merge+':'+file),pr.user.login,corpus);
+      console.log(report.type,corpus?'Corpus checks passed':'Format only. Editor must check against corpus before merging');
+      process.exit(0);
+    }
     const id=scope(files);
     const proposed=new Map();
     for(const file of files) {

@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test scripts/listings/claims.test.mjs && node scripts/listings/validate.mjs"
+    "review": "node scripts/listings/validate.mjs review",
+    "test": "node --test scripts/listings/*.test.mjs && node scripts/listings/validate.mjs"
   },
   "dependencies": {
     "yaml": "2.9.1",

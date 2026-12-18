@@ -4,6 +4,8 @@ Find a cut list optimizer, panel cutting tool or nesting solver. Open a listing 
 
 [Claim your product](#claim-your-product) · [File formats](listings/README.md) · [Suggest a correction](https://github.com/cutlistbenchmarks/listings/issues/new)
 
+[Propose a cutting job or submit a vendor run](SUBMISSIONS.md). Anyone can propose an anonymised job. Approved product maintainers can submit results for published jobs.
+
 ## Software and solvers
 
 | Software | Available records |
@@ -55,4 +57,4 @@ Anyone can suggest a correction through an issue. Include the product name, fiel
 
 Run `npm ci --ignore-scripts`, then `npm test` with Node 24. The site exports the [validation schema](scripts/lib/listing-schema.mjs), [supported values](reference/ids.json), [features](reference/features.yaml) and [machine brands](reference/machine-makers.yaml). Request new fields through an issue.
 
-By submitting a contribution you confirm you can share it under the applicable licence. [CC BY 4.0](LICENSE-DATA.md) covers listing content and reviews. [MIT](LICENSE) covers validation code. Product names and trademarks belong to their respective owners.
+By submitting a contribution you confirm you can share it under the applicable licence. [CC BY 4.0](LICENSE-DATA.md) covers listing content, reviews and benchmark contributions. [MIT](LICENSE) covers validation code. Product names and trademarks belong to their respective owners.
