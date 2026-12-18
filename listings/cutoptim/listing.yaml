@@ -1,0 +1,36 @@
+# Facts from cutoptim.com (checked 2026-12-17): home page, FAQ, /docs/nesting, /benchmarks, /about.
+name: CutOptim
+entrant: product
+maker: CutOptim
+url: https://cutoptim.com
+kinds: [web, api]                 # browser app (also installable as a PWA) and a paid Engine API
+os: [web]                         # FAQ: "runs in the browser — macOS, Windows, Linux, iOS, Android"
+pricing: freemium                 # Free plan: 3 optimisations a month; paid plans from 9 EUR a month
+categories: [linear, sheet-rectangular-guillotine, sheet-irregular]   # 1D, 2D guillotine panel cutting, true-shape nesting
+algorithms:
+  - id: jagua-rs
+    used_for: True-shape nesting engine
+    categories: [sheet-irregular]
+    source: public-docs
+    source_url: https://cutoptim.com/benchmarks   # "the jagua-rs repository at the revision our engine is built from"
+    checked_on: 2026-12-17
+  - id: sparrow
+    used_for: True-shape nesting
+    categories: [sheet-irregular]
+    source: unconfirmed           # not named on cutoptim.com as of 2026-12-17
+  - id: packingsolver
+    used_for: Max tier
+    source: public-docs
+    source_url: https://cutoptim.com/benchmarks   # benchmark table column "max · PackingSolver"
+    checked_on: 2026-12-17
+configurations:                   # engine names as in CutOptim's published results file (cutoptim.com/benchmarks/results.jsonl)
+  - mode: Default
+    description: The default engine; returns guillotine layouts (CutOptim calls it "heuristic").
+  - mode: Balanced
+    description: Free nesting engine (CutOptim calls it "balanced").
+  - mode: Max
+    description: Asynchronous tree-search tier for sheets (CutOptim calls it "max"); its API documentation says every layout is guillotine-cuttable.
+    algorithm: packingsolver
+    categories: [sheet-rectangular-guillotine]
+created: 2026-12-17
+created_note: Listing created from cutoptim.com.

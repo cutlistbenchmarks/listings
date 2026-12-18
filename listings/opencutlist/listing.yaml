@@ -1,0 +1,31 @@
+# Facts from the public repository (checked 2026-12-17).
+# The Ruby cutting-diagram engine and the Packy solver are separate.
+name: OpenCutList
+entrant: product
+maker: L'Air du Bois
+url: https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension
+kinds: [plugin]
+platforms: [SketchUp]
+os: [windows, macos]   # SketchUp desktop runs on Windows and macOS
+pricing: free
+algorithms:
+  - id: opencutlist-binpacking2d
+    used_for: 2D cutting diagrams
+    categories: [sheet-rectangular-guillotine]
+    source: public-repo
+    source_url: https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension/blob/1ef3e14c896171eed8cd77ede440c7f5563e943e/src/ladb_opencutlist/ruby/worker/cutlist/cutlist_cuttingdiagram2d_worker.rb
+    checked_on: 2026-12-18
+  - id: packingsolver
+    used_for: Packing and nesting through Packy
+    source: public-repo
+    source_url: https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension
+    checked_on: 2026-12-17
+categories: [linear, sheet-rectangular-guillotine, sheet-rectangular-free, sheet-irregular]
+configurations:
+  - mode: BinPacking2D
+    algorithm: opencutlist-binpacking2d
+    categories: [sheet-rectangular-guillotine]
+  - mode: Packy
+    algorithm: packingsolver
+created: 2026-12-17
+created_note: Listing created from the public repository (GPL-3.0 SketchUp extension).

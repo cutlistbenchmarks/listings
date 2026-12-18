@@ -1,0 +1,12 @@
+import-spreadsheet: { value: true, source: public-docs, source_url: https://www.opticutter.com/cut-list-optimizer, checked_on: 2026-12-18 }
+imperial-units: { value: true, source: public-docs, source_url: https://www.opticutter.com/cut-list-optimizer, checked_on: 2026-12-18 }
+kerf: { value: true, source: public-docs, source_url: https://www.opticutter.com/cut-list-optimizer, checked_on: 2026-12-18 }
+edge-trim: { value: true, source: public-docs, source_url: https://www.opticutter.com/cut-list-optimizer, checked_on: 2026-12-18 }
+grain-direction: { value: true, source: public-docs, source_url: https://www.opticutter.com/cut-list-optimizer, checked_on: 2026-12-18 }
+export-dxf: { value: true, source: public-docs, source_url: https://www.opticutter.com/, checked_on: 2026-12-18 }
+export-pdf: { value: true, source: public-docs, source_url: https://www.opticutter.com/, checked_on: 2026-12-18 }
+export-spreadsheet: { value: true, source: public-docs, source_url: https://www.opticutter.com/, checked_on: 2026-12-18 }
+public-api: { value: true, source: public-docs, source_url: https://www.opticutter.com/, checked_on: 2026-12-18 }
+optimisation-goal: { value: "Cost, material use or offcuts", source: public-docs, source_url: https://www.opticutter.com/, checked_on: 2026-12-18 }
+edge-banding: { value: true, source: public-docs, source_url: https://www.opticutter.com/public/doc/edge-banding, checked_on: 2026-12-18 }
+banding-totals: { value: true, source: public-docs, source_url: https://www.opticutter.com/public/doc/edge-banding, checked_on: 2026-12-18 }

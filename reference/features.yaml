@@ -1,0 +1,48 @@
+# Master feature list: every tool is compared on these, and only these.
+# A tool's listings/<brand>/features.yaml gives values for feature ids from this file; a missing value = "Not yet confirmed".
+# type: boolean · number (with unit) · choice (with choices) · text.  categories: [] = applies to every category.
+groups:
+  parts:       { label: "Parts & stock", sort: 10 }
+  cutting:     { label: "Cutting rules", sort: 20 }
+  optimise:    { label: "Optimisation", sort: 30 }
+  output:      { label: "Output & shop floor", sort: 40 }
+  integration: { label: "Import, export & integration", sort: 50 }
+  use:         { label: "Using the tool", sort: 60 }
+features:
+  import-spreadsheet:   { group: parts, label: "Import parts from CSV or Excel", type: boolean }
+  import-design:        { group: parts, label: "Import parts from design software", type: text, description: "Which design or CAD programs parts can be imported from." }
+  multiple-stock-sizes: { group: parts, label: "Several stock sizes in one job", type: boolean }
+  stock-cost:           { group: parts, label: "Price per stock item", type: boolean, description: "Stock can be given a price, and the optimiser can minimise cost." }
+  offcut-inventory:     { group: parts, label: "Offcut (remnant) inventory", type: boolean, description: "Usable offcuts are saved and offered as stock in later jobs." }
+  multiple-materials:   { group: parts, label: "Several materials in one job", type: boolean }
+  imperial-units:       { group: parts, label: "Imperial units (inches, fractions)", type: boolean }
+  kerf:                 { group: cutting, label: "Blade width (kerf)", type: boolean }
+  edge-trim:            { group: cutting, label: "Edge trim on stock", type: boolean }
+  independent-trim:     { group: cutting, label: "Separate trim on each stock edge", type: boolean, description: "Set a different allowance on each of the four sheet edges." }
+  grain-direction:      { group: cutting, label: "Grain direction per part", type: boolean, categories: [sheet-rectangular-guillotine, sheet-rectangular-guillotine-panel-saw, sheet-rectangular-guillotine-vertical-panel-saw, sheet-rectangular-guillotine-beam-saw, sheet-rectangular-guillotine-table-saw, sheet-rectangular-free] }
+  edge-banding:         { group: cutting, label: "Edge banding per part edge", type: boolean, description: "Select which edges of each part receive banding." }
+  banding-thickness:    { group: cutting, label: "Deduct banding thickness", type: boolean, description: "Adjust the cut size automatically for the thickness of the edging." }
+  banding-totals:       { group: cutting, label: "Edge banding totals", type: boolean, description: "Report the amount of edging required for a job." }
+  manual-positioning:   { group: cutting, label: "Manual part positioning", type: boolean, description: "Move a part within a cutting layout or between sheets. Changing rotation permissions alone does not qualify." }
+  stock-defects:        { group: cutting, label: "Defects marked on stock", type: boolean }
+  guillotine-phases:    { group: cutting, label: "Limit on guillotine phases", type: boolean, categories: [sheet-rectangular-guillotine, sheet-rectangular-guillotine-panel-saw, sheet-rectangular-guillotine-vertical-panel-saw, sheet-rectangular-guillotine-beam-saw, sheet-rectangular-guillotine-table-saw, roll-rectangular-guillotine] }
+  first-cut-direction:  { group: cutting, label: "Choice of first cut direction", type: boolean, categories: [sheet-rectangular-guillotine, sheet-rectangular-guillotine-panel-saw, sheet-rectangular-guillotine-vertical-panel-saw, sheet-rectangular-guillotine-beam-saw, sheet-rectangular-guillotine-table-saw] }
+  handling-order:       { group: cutting, label: "Layouts arranged for handling", type: boolean, description: "Parts placed for easy handling at the machine, e.g. smaller parts at the top on a vertical panel saw.", categories: [sheet-rectangular-guillotine-vertical-panel-saw, sheet-rectangular-guillotine-panel-saw, sheet-rectangular-guillotine-beam-saw, sheet-rectangular-guillotine-table-saw] }
+  book-cutting:         { group: cutting, label: "Stack (book) cutting", type: boolean, categories: [sheet-rectangular-guillotine-beam-saw] }
+  common-line-cutting:  { group: cutting, label: "Common-line cutting", type: boolean, categories: [sheet-rectangular-free, sheet-irregular, roll-irregular] }
+  optimisation-goal:    { group: optimise, label: "Choice of optimisation goal", type: text, description: "What the user can optimise for, e.g. least stock, fewest cuts, least cost." }
+  optimisation-effort:  { group: optimise, label: "User-set optimisation time or quality", type: boolean }
+  multiple-solutions:   { group: optimise, label: "Several alternative layouts offered", type: boolean }
+  part-rotation:        { group: optimise, label: "Per-part rotation control", type: boolean }
+  cutting-diagrams:     { group: output, label: "Printable cutting diagrams", type: boolean }
+  cut-sequence:         { group: output, label: "Step-by-step cut sequence", type: boolean }
+  part-labels:          { group: output, label: "Part labels & barcodes", type: boolean }
+  cost-report:          { group: output, label: "Material & cost report", type: boolean }
+  export-pdf:           { group: integration, label: "Export layouts as PDF", type: boolean }
+  export-svg:           { group: integration, label: "Export layouts as SVG", type: boolean }
+  export-dxf:           { group: integration, label: "Export layouts as DXF", type: boolean }
+  export-spreadsheet:   { group: integration, label: "Export results as CSV or Excel", type: boolean }
+  public-api:           { group: integration, label: "Public API", type: boolean }
+  works-offline:        { group: use, label: "Works without an internet connection", type: boolean }
+  multi-user:           { group: use, label: "Shared team accounts", type: boolean }
+  languages:            { group: use, label: "Interface languages", type: number, unit: languages }

@@ -1,0 +1,24 @@
+# SmartCut — made by the team that operates cutlistbenchmarks.com.
+name: SmartCut
+entrant: product
+maker: SmartCut
+url: https://smartcut.dev
+kinds: [web, mobile, api]
+os: [web, ios]
+algorithms:
+  - id: smartcut-proprietary
+    used_for: All optimisation
+    source: maker
+categories: [linear, sheet-rectangular-guillotine]
+configurations:
+  - mode: Fast
+    categories: [sheet-rectangular-guillotine, sheet-rectangular-free]
+  - mode: Max
+    categories: [sheet-rectangular-guillotine]
+  - mode: Linear
+    description: SmartCut's one algorithm for bars and lengths; chosen by the stock type, whatever sheet mode is set.
+    categories: [linear]
+claim:
+  status: unclaimed
+  maintainers: []          # GitHub usernames allowed to edit this folder
+created: 2026-12-17

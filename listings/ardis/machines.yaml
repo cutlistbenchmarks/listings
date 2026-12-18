@@ -1,0 +1,8 @@
+- maker: homag
+  type: beam-saw
+  connection: file-export
+  formats: []
+  note: "ARDIS documents machine file generation for a line with a SAWTEQ B300. The file format is unspecified."
+  source: public-docs
+  source_url: https://www.ardis.eu/en-US/blogs/saw
+  checked_on: 2026-12-18

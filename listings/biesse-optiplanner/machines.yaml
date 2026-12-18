@@ -1,0 +1,7 @@
+- maker: biesse
+  type: beam-saw
+  connection: file-export
+  formats: [XML]
+  note: "Timber City plans for a Selco beam saw. The archived XML identifies the software as Optiplanning 5.00.0.0."
+  source: checked-by-us
+  checked_on: 2026-12-18

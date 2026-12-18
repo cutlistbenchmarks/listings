@@ -1,0 +1,7 @@
+- maker: mayer
+  type: beam-saw
+  connection: direct
+  formats: [MAY]
+  note: "PC7000 reads MAY plans on the Mayer PS80P. A plan produced by another optimiser retains its original attribution."
+  source: checked-by-us
+  checked_on: 2026-12-18

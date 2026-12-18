@@ -1,0 +1,10 @@
+kerf: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/, checked_on: 2026-12-18 }
+edge-trim: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/, checked_on: 2026-12-18 }
+public-api: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/, checked_on: 2026-12-18 }
+export-dxf: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/, checked_on: 2026-12-18 }
+export-pdf: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/, checked_on: 2026-12-18 }
+export-svg: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/, checked_on: 2026-12-18 }
+export-spreadsheet: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/, checked_on: 2026-12-18 }
+grain-direction: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/cutting-list-with-ai/, checked_on: 2026-12-18 }
+independent-trim: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/guide/, checked_on: 2026-12-18 }
+edge-banding: { value: true, source: public-docs, source_url: https://smartcut.dev/docs/guide/, checked_on: 2026-12-18 }

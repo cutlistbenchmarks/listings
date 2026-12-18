@@ -1,0 +1,8 @@
+- maker: homag
+  type: beam-saw
+  connection: file-export
+  formats: ['.SAW']
+  note: "Magi-Cut V12 saw transfer for HOMAG / Holzma CADmatic 3, 4 and 5. The guide specifies .SAW for CADmatic 3."
+  source: public-docs
+  source_url: https://www.magi-cut.co.uk/files/html/V12webhelp/mct1269.htm
+  checked_on: 2026-12-18

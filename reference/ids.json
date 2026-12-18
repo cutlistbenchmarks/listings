@@ -1,0 +1,68 @@
+{
+  "categories": [
+    "linear",
+    "roll-irregular",
+    "roll-rectangular-free",
+    "roll-rectangular-guillotine",
+    "sheet-irregular",
+    "sheet-rectangular-free",
+    "sheet-rectangular-guillotine",
+    "sheet-rectangular-guillotine-beam-saw",
+    "sheet-rectangular-guillotine-panel-saw",
+    "sheet-rectangular-guillotine-table-saw",
+    "sheet-rectangular-guillotine-vertical-panel-saw"
+  ],
+  "algorithms": [
+    "binpackingjs",
+    "columngenerationsolver",
+    "deepnest-next",
+    "deepnestport",
+    "emadehsan-csp",
+    "gdrr-2bp",
+    "guillotine-cutting-2d",
+    "hyperpack",
+    "jagua-rs",
+    "libnest2d",
+    "opcut",
+    "opencutlist-binpacking2d",
+    "or-tools",
+    "packaide",
+    "packingsolver",
+    "rectanglebinpack",
+    "rectpack",
+    "smartcut-proprietary",
+    "sparrow",
+    "spyrrow",
+    "svgnest",
+    "vpsolver"
+  ],
+  "limits": [
+    "calculations",
+    "part-sizes-per-job",
+    "parts-per-job",
+    "saved-projects",
+    "stock-sizes-per-job",
+    "users"
+  ],
+  "machines": [
+    "beam-saw",
+    "cnc-drilling",
+    "cnc-router",
+    "edgebander",
+    "label-printer",
+    "sliding-table-saw",
+    "vertical-panel-saw"
+  ],
+  "studies": [
+    "cutlistoptimizer-2026-12-17",
+    "cutoptim-default-api-2026-12-17",
+    "cutoptim-published",
+    "hard-jobs-2026-07",
+    "packingsolver-2026-12-17",
+    "published-benchmarks-2026-07",
+    "smartcut-fast-2026-12-17",
+    "smartcut-fast-variants-2026-12-17",
+    "smartcut-linear-2026-12-17",
+    "smartcut-max-2026-12-17"
+  ]
+}

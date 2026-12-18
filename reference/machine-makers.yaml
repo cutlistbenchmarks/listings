@@ -1,0 +1,13 @@
+# Saw and CNC machine makers that tools can send work to. Add one by pull request.
+# id: { name, url, types }   types: beam-saw · vertical-panel-saw · sliding-table-saw · cnc-router · cnc-drilling · edgebander · label-printer
+generic:       { name: Any machine (generic format), types: [beam-saw, vertical-panel-saw, sliding-table-saw, cnc-router, cnc-drilling, edgebander, label-printer] }
+homag:         { name: HOMAG, url: https://www.homag.com, types: [beam-saw, vertical-panel-saw, cnc-router, cnc-drilling, edgebander] }
+biesse:        { name: Biesse, url: https://www.biesse.com, types: [beam-saw, cnc-router, cnc-drilling, edgebander] }
+scm:           { name: SCM, url: https://www.scmgroup.com, types: [beam-saw, sliding-table-saw, cnc-router, cnc-drilling, edgebander] }
+holz-her:      { name: HOLZ-HER, url: https://www.holzher.com, types: [beam-saw, vertical-panel-saw, cnc-router, edgebander] }
+giben:         { name: Giben, types: [beam-saw] }
+ima-schelling: { name: IMA Schelling, url: https://www.imaschelling.com, types: [beam-saw, cnc-drilling, edgebander] }
+striebig:      { name: Striebig, url: https://www.striebig.com, types: [vertical-panel-saw] }
+altendorf:     { name: Altendorf, url: https://www.altendorf.com, types: [sliding-table-saw] }
+felder:        { name: Felder, url: https://www.felder-group.com, types: [sliding-table-saw, beam-saw, vertical-panel-saw, cnc-router, edgebander] }
+mayer:         { name: Mayer, types: [beam-saw] }

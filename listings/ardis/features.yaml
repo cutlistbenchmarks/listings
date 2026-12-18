@@ -1,0 +1,5 @@
+import-design: { value: "CAD/CAM", source: public-docs, source_url: https://www.ardis.eu/en-US/solutions/ardis-optimizer/professional, checked_on: 2026-12-18 }
+kerf: { value: true, source: public-docs, source_url: https://www.ardis.eu/en-US/solutions/ardis-optimizer/professional, checked_on: 2026-12-18 }
+edge-trim: { value: true, source: public-docs, source_url: https://www.ardis.eu/en-US/solutions/ardis-optimizer/professional, checked_on: 2026-12-18 }
+grain-direction: { value: true, source: public-docs, source_url: https://www.ardis.eu/en-US/solutions/ardis-optimizer/professional, checked_on: 2026-12-18 }
+first-cut-direction: { value: true, source: public-docs, source_url: https://www.ardis.eu/en-US/solutions/ardis-optimizer/professional, checked_on: 2026-12-18 }

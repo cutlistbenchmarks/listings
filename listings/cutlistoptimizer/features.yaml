@@ -1,0 +1,7 @@
+kerf: { value: true, source: public-docs, source_url: https://www.cutlistoptimizer.com/, checked_on: 2026-12-18 }
+edge-trim: { value: true, source: public-docs, source_url: https://www.cutlistoptimizer.com/, checked_on: 2026-12-18 }
+imperial-units: { value: true, source: public-docs, source_url: https://www.cutlistoptimizer.com/, checked_on: 2026-12-18 }
+multiple-materials: { value: true, source: public-docs, source_url: https://www.cutlistoptimizer.com/, checked_on: 2026-12-18 }
+optimisation-goal: { value: "Waste, cut count or smaller sheets (Pro)", source: public-docs, source_url: https://www.cutlistoptimizer.com/, checked_on: 2026-12-18 }
+grain-direction: { value: true, source: public-docs, source_url: https://www.cutlistoptimizer.com/, checked_on: 2026-12-18 }
+edge-banding: { value: true, source: public-docs, source_url: https://www.cutlistoptimizer.com/, checked_on: 2026-12-18 }

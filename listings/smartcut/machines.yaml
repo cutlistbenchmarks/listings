@@ -1,0 +1,48 @@
+- maker: homag
+  type: beam-saw
+  connection: file-export
+  formats: ['PTX', 'CPOUT (beta)', '.saw / PTN3 (beta)']
+  note: "SmartCut reports validated PTX for Holzma / SAWTEQ. CADmatic 3, 4 and 5 exports in PTN3 are in beta."
+  source: public-docs
+  source_url: https://smartcut.dev/beam-saw/
+  checked_on: 2026-12-18
+- maker: biesse
+  type: beam-saw
+  connection: file-export
+  formats: ['Biesse XML (Str)']
+  note: "SmartCut reports validation for Selco WN and OptiPlanner."
+  source: public-docs
+  source_url: https://smartcut.dev/beam-saw/
+  checked_on: 2026-12-18
+- maker: mayer
+  type: beam-saw
+  connection: file-export
+  formats: ['.may']
+  note: "SmartCut reports validation for PC5100 and PC7000."
+  source: public-docs
+  source_url: https://smartcut.dev/beam-saw/
+  checked_on: 2026-12-18
+- maker: scm
+  type: beam-saw
+  connection: file-export
+  formats: ['Biesse XML (Str) (beta)', '.900 (beta)']
+  note: "Pratika uses XML and SCM Link uses .900. Machine validation is pending."
+  source: public-docs
+  source_url: https://smartcut.dev/beam-saw/
+  checked_on: 2026-12-18
+- maker: ima-schelling
+  type: beam-saw
+  connection: file-export
+  formats: ['.nc (beta)', '.002 (beta)']
+  note: "Commander 4 (MCS) uses .nc and Commander 2 uses .002. Machine validation is pending."
+  source: public-docs
+  source_url: https://smartcut.dev/beam-saw/
+  checked_on: 2026-12-18
+- maker: giben
+  type: beam-saw
+  connection: file-export
+  formats: ['.ac (beta)']
+  note: "G-Drive. Machine validation is pending."
+  source: public-docs
+  source_url: https://smartcut.dev/beam-saw/
+  checked_on: 2026-12-18

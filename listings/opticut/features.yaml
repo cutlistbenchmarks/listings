@@ -1,0 +1,4 @@
+edge-trim: { value: true, source: public-docs, source_url: https://www.boole.eu/opticoupe.php, checked_on: 2026-12-18 }
+grain-direction: { value: true, source: public-docs, source_url: https://www.boole.eu/opticoupe.php, checked_on: 2026-12-18 }
+part-labels: { value: true, source: public-docs, source_url: https://www.boole.eu/opticoupe.php, checked_on: 2026-12-18 }
+cost-report: { value: true, source: public-docs, source_url: https://www.boole.eu/opticoupe.php, checked_on: 2026-12-18 }

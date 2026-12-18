@@ -1,0 +1,9 @@
+import-spreadsheet: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/express1, checked_on: 2026-12-18 }
+multiple-stock-sizes: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/express1, checked_on: 2026-12-18 }
+kerf: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/express1, checked_on: 2026-12-18 }
+edge-trim: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/express1, checked_on: 2026-12-18 }
+grain-direction: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/express1, checked_on: 2026-12-18 }
+manual-positioning: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/files/html/V12webhelp/pa05.htm, checked_on: 2026-12-18 }
+edge-banding: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/edges-and-laminating, checked_on: 2026-12-18 }
+banding-thickness: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/edges-and-laminating, checked_on: 2026-12-18 }
+banding-totals: { value: true, source: public-docs, source_url: https://www.magi-cut.co.uk/edges-and-laminating, checked_on: 2026-12-18 }

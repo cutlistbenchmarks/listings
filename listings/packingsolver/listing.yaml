@@ -1,0 +1,20 @@
+# Facts from the public repository (accessed 2026-12-17).
+name: PackingSolver
+entrant: open-source-solver
+url: https://github.com/fontanf/packingsolver
+kinds: [library, cli]
+pricing: free
+algorithms:
+  - id: packingsolver
+    used_for: The solver itself
+    source: public-repo
+    source_url: https://github.com/fontanf/packingsolver
+    checked_on: 2026-12-17
+categories: [linear, sheet-rectangular-guillotine, sheet-rectangular-free, sheet-irregular, roll-rectangular-guillotine, roll-rectangular-free, roll-irregular]
+configurations:
+  - mode: Default
+    description: Run by us from the public repository with its default algorithms, using its rectangle-guillotine solver for guillotine sheet jobs (no limit on cut phases) and its one-dimensional solver for linear jobs, with a time limit per job.
+    algorithm: packingsolver
+    categories: [linear, sheet-rectangular-guillotine]
+created: 2026-12-17
+created_note: Listing created from the public repository.
