@@ -7,8 +7,14 @@ const units=z.enum(['mm','none (whole numbers)']);
 const trim=z.strictObject({left:coord,right:coord,top:coord,bottom:coord});
 const dimensions={length:size,width:size.optional()};
 const licence=z.literal('CC-BY-4.0');
+export const OriginSchema=z.strictObject({
+  kind:z.enum(['generated','published','production','constructed','research','contributed']),
+  collection:z.string().min(1),source:z.url(),licence,method:z.string().min(1),
+  reference:z.strictObject({title:z.string().min(1),url:z.url()}).optional(),
+  family:z.string().optional(),accessed:z.iso.date().optional()
+});
 export const JobSchema=z.strictObject({
-  format:z.literal(JOB_FORMAT),id,url:z.url(),description:z.string(),tags:z.array(z.string()),
+  format:z.literal(JOB_FORMAT),id,origin:OriginSchema.optional(),url:z.url(),description:z.string(),tags:z.array(z.string()),
   problem:z.strictObject({category:z.string(),path:z.array(z.string()),cuts:z.string().optional(),objective:z.string()}),
   units,rules:z.strictObject({kerf:coord,rotation:z.enum(['allowed','not allowed','not stated']).optional(),edge_trim:trim.optional()}),
   stock:z.array(z.strictObject({...dimensions,quantity:z.literal('unlimited')})).min(1),
