@@ -6,22 +6,6 @@ Find a cut list optimizer, panel cutting tool or nesting solver. Open a listing 
 
 [Propose a cutting job or submit a vendor run](SUBMISSIONS.md). Anyone can propose an anonymised job. Approved product maintainers can submit results for published jobs.
 
-## Software and solvers
-
-| Software | Available records |
-| --- | --- |
-| [Ardis](listings/ardis/) | [listing](listings/ardis/listing.yaml) · [features](listings/ardis/features.yaml) · [machines](listings/ardis/machines.yaml) |
-| [Biesse OptiPlanner](listings/biesse-optiplanner/) | [listing](listings/biesse-optiplanner/listing.yaml) · [features](listings/biesse-optiplanner/features.yaml) · [machines](listings/biesse-optiplanner/machines.yaml) |
-| [CutList Optimizer](listings/cutlistoptimizer/) | [listing](listings/cutlistoptimizer/listing.yaml) · [features](listings/cutlistoptimizer/features.yaml) |
-| [CutOptim](listings/cutoptim/) | [listing](listings/cutoptim/listing.yaml) · [features](listings/cutoptim/features.yaml) |
-| [Magi-Cut / Cut-Rite](listings/magicut/) | [listing](listings/magicut/listing.yaml) · [features](listings/magicut/features.yaml) · [machines](listings/magicut/machines.yaml) |
-| [Mayer PC7000](listings/mayer-pc7000/) | [listing](listings/mayer-pc7000/listing.yaml) · [machines](listings/mayer-pc7000/machines.yaml) |
-| [OpenCutList](listings/opencutlist/) | [listing](listings/opencutlist/listing.yaml) · [features](listings/opencutlist/features.yaml) |
-| [OptiCut](listings/opticut/) | [listing](listings/opticut/listing.yaml) · [features](listings/opticut/features.yaml) |
-| [OptiCutter](listings/opticutter/) | [listing](listings/opticutter/listing.yaml) · [features](listings/opticutter/features.yaml) |
-| [PackingSolver](listings/packingsolver/) | [listing](listings/packingsolver/listing.yaml) |
-| [SmartCut](listings/smartcut/) | [listing](listings/smartcut/listing.yaml) · [features](listings/smartcut/features.yaml) · [machines](listings/smartcut/machines.yaml) |
-
 ## How to read the data
 
 The [feature definitions](reference/features.yaml) describe cutting rules such as grain direction, trim and manual part positioning. Machine records use the [beam saw brand register](reference/machine-makers.yaml). Check the source and date of each record before comparing editions.
